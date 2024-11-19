@@ -1,5 +1,5 @@
 {
-  "name": "immutable-regex",
+  "name": "immutableRegex",
   "displayName": "Immutable Regex",
   "description": "Allows you to apply multiple regexes to a file in an immutable way.",
   "version": "0.0.1",
@@ -9,13 +9,25 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": ["*"],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "immutable-regex.helloWorld",
-        "title": "Hello World"
+        "command": "immutableRegex.start",
+        "title": "Regex: Start Immutable Editor"
+      },
+      {
+        "command": "immutableRegex.showPanel",
+        "title": "Regex: Open Panel"
+      },
+      {
+        "command": "immutableRegex.reloadFile",
+        "title": "Regex: Apply Changes"
+      },
+      {
+        "command": "immutableRegex.addRegex",
+        "title": "Regex: New Regex"
       }
     ]
   },
