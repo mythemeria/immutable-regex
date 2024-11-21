@@ -1,0 +1,84 @@
+.addbefore {
+  height: 0.5rem;
+}
+
+.addbefore:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.fr-container {
+  padding: 4px 6px 4px 8px;
+  display: grid;
+  grid-template-columns: [fr-text-start] auto [fr-text-end] min-content [fr-right];
+  grid-template-rows: [fr-top] 24px [fr-centre] 24px [fr-bottom];
+  gap: 3px 6px;
+  border-radius: 3px;
+  background-color: var(--vscode-editorWidget-background);
+  color: var(--vscode-editorWidget-foreground);
+}
+
+.fr-toggle {
+  background-color: var(--vscode-input-background);
+  border-radius: 5px;
+  padding-left: 2px;
+}
+
+.fr-find {
+  grid-row: fr-top / fr-centre;
+}
+
+.fr-replace {
+  grid-row: fr-centre / fr-bottom;
+}
+
+.fr-input {
+  grid-column: fr-text-start / fr-text-end;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: 2px;
+  align-items: center;
+  padding: 2px 2px 2px 7px;
+}
+
+.fr-input > input {
+  width: 100%;
+  height: min-content;
+  color: var(--vscode-input-foreground);
+}
+
+.fr-actions {
+  grid-column: fr-text-end / fr-right;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fr-controls {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+}
+
+.fr-controls > .codicon {
+  color: var(--vscode-editorWidget-foreground);
+  padding: 2px;
+}
+
+.fr-actions > button {
+  padding: 0;
+  margin: 0;
+  width: min-content;
+  height: min-content;
+}
+
+.fr-result-count > span {
+  padding: 2px 0px 0px 2px;
+  margin-right: 3px;
+  color: var(--vscode-editorWidget-foreground);
+}
