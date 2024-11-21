@@ -2,7 +2,7 @@ import * as vscode from 'vscode'
 import { RegexContainer, RegexDisplayContainer } from './types'
 
 export class FindReplaceData {
-  private _regexArray: Array<RegexContainer> = [{find: 'testfind', replace: 'testreplace', active: true}, {find: 'testfind', replace: 'testreplace', active: true}]
+  private _regexArray: Array<RegexContainer> = [{find: 'a', replace: 'aa', active: true}, {find: 'b', replace: 'bb', active: true}, {find: 'c', replace: 'cc', active: true}, {find: 'd', replace: 'dd', active: true}, {find: 'e', replace: 'ee', active: true}, {find: 'f', replace: 'ff', active: true}]
   private _originalText: string = ''
 
   constructor(private readonly document: vscode.TextDocument) {

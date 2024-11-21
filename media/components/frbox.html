@@ -1,32 +1,30 @@
-<div class="fr-toggle">
-  <button></button>
-</div>
-
-<div class="fr-find fr-input">
-  <field type="text" placeholder="Find"></field>
-  <div class="fr-controls">
-    <button>X</button>
-    <button>X</button>
-    <button>X</button>
+<div class="fr-container">
+  <div class="fr-find fr-input">
+    <input type="text" placeholder="Find" value="${find}"></input>
+    <div class="fr-controls">
+      <div class="codicon codicon-case-sensitive" tabindex="0" role="checkbox"></div>
+      <div class="codicon codicon-whole-word" tabindex="1" role="checkbox"></div>
+      <div class="codicon codicon-regex" tabindex="2" role="checkbox"></div>
+    </div>
   </div>
-</div>
-
-<div class="fr-find fr-actions">
-  <div><span>Result count</span></div>
-  <button>X</button>
-  <button>X</button>
-  <button>X</button>
-  <button>X</button>
-</div>
-
-<div class="fr-replace fr-input">
-  <field type="text" placeholder="Replace"></field>
-  <div class="fr-controls">
-    <button>X</button>
+  
+  <div class="fr-find fr-actions">
+    <div class="fr-result-count"><span>Result&nbsp;count</span></div>
+    <div class="codicon codicon-arrow-up" tabindex="0" role="checkbox"></div>
+    <div class="codicon codicon-arrow-down" tabindex="1" role="checkbox"></div>
+    <div class="codicon codicon-list-selection" tabindex="2" role="checkbox"></div>
+    <div class="codicon codicon-close" tabindex="3" role="checkbox"></div>
   </div>
-</div>
-
-<div class="fr-replace fr-actions">
-  <button>X</button>
-  <button>X</button>
+  
+  <div class="fr-replace fr-input">
+    <input type="text" placeholder="Replace" value="${replace}"></input>
+    <div class="fr-controls">
+      <div class="codicon codicon-preserve-case" tabindex="0" role="checkbox"></div>
+    </div>
+  </div>
+  
+  <div class="fr-replace fr-actions">
+    <div class="codicon codicon-replace" tabindex="0" role="checkbox"></div>
+    <div class="codicon codicon-replace-all" tabindex="1" role="checkbox"></div>
+  </div>
 </div>

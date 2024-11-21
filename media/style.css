@@ -1,16 +1,28 @@
-.addbefore {
+.fr-add-after {
   height: 0.5rem;
 }
 
-.addbefore:hover {
-  background: var(--vscode-button-hoverBackground);
+.fr-add-after:hover {
+  background: var(--vscode-input-background);
+}
+
+body {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.re-container {
+  min-width: 400px;
+  font-size: 13px;
 }
 
 .fr-container {
   padding: 4px 6px 4px 8px;
   display: grid;
   grid-template-columns: [fr-text-start] auto [fr-text-end] min-content [fr-right];
-  grid-template-rows: [fr-top] 24px [fr-centre] 24px [fr-bottom];
+  grid-template-rows: [fr-top] 23px [fr-centre] 23px [fr-bottom];
   gap: 3px 6px;
   border-radius: 3px;
   background-color: var(--vscode-editorWidget-background);
@@ -21,6 +33,11 @@
   background-color: var(--vscode-input-background);
   border-radius: 5px;
   padding-left: 2px;
+}
+
+.fr-container:hover {
+  background-color: #141412;
+  border: 2px var(--vscode-focus-border);
 }
 
 .fr-find {
@@ -42,12 +59,13 @@
   border: 1px solid var(--vscode-input-border, transparent);
   border-radius: 2px;
   align-items: center;
-  padding: 2px 2px 2px 7px;
+  padding: 2px 2px 2px 5px;
 }
 
 .fr-input > input {
+  outline: none;
   width: 100%;
-  height: min-content;
+  height: 100%;
   color: var(--vscode-input-foreground);
 }
 
@@ -81,4 +99,5 @@
   padding: 2px 0px 0px 2px;
   margin-right: 3px;
   color: var(--vscode-editorWidget-foreground);
+  user-select: none;
 }

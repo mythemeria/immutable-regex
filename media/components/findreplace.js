@@ -1,20 +1,19 @@
 export class FindReplace {
   constructor (
-    inputCallback,
-    clickCallback,
+    postMessage,
     /** @type {string} */find='',
     /** @type {string} */ replace='',
     /** @type {boolean} */ active=true
   ) {
     this.uuid = crypto.randomUUID()
-    this.addSeparator(clickCallback)
+    this.addSeparator(postMessage)
 
     this.element = document.createElement('div')
     this.element.innerHTML = `
   <div class="fr-container">
 
 <div class="fr-find fr-input">
-  <field type="text" placeholder="Find">${find}</field>
+  <input type="text" placeholder="Find" value="${find}"></input>
   <div class="fr-controls">
     <div class="codicon codicon-case-sensitive" tabindex="0" role="checkbox"></div>
     <div class="codicon codicon-whole-word" tabindex="1" role="checkbox"></div>
@@ -31,7 +30,7 @@ export class FindReplace {
 </div>
 
 <div class="fr-replace fr-input">
-  <field type="text" placeholder="Replace">${replace}</field>
+  <input type="text" placeholder="Replace" value="${replace}"></input>
   <div class="fr-controls">
     <div class="codicon codicon-preserve-case" tabindex="0" role="checkbox"></div>
   </div>
@@ -65,26 +64,27 @@ export class FindReplace {
     }*/
   } 
 
-  addSeparator(clickCallback) {
-    this.addBefore = document.createElement('div')
-    this.addBefore.className = 'addbefore'
-    this.addBefore.id = `addbefore-${this.uuid}`
+  addSeparator(postMessage) {
+    this.addAfter = document.createElement('div')
+    this.addAfter.className = 'fr-add-after'
+    this.addAfter.id = `fr-add-after-${this.uuid}`
 
-    //this.addBefore.addEventListener('click', clickCallback)
+    //const blankRe = {type}
+    //this.addAfter.addEventListener('click', postMessage({type: 'newRegex', re:}))
   }
 
   render(parent) {
-    parent.appendChild(this.addBefore)
     parent.appendChild(this.element)
+    parent.appendChild(this.addAfter)
   }
 }
 
-export class AddAfter {
+export class AddBefore {
   constructor (clickCallback) {
     this.element = document.createElement('button')
     this.element.innerText = 'add regex'
     this.element.className = 're-new'
-    //this.element.addEventListener('click', clickCallback)
+    this.element.addEventListener('click', clickCallback)
   }
 
   render(parent) {
