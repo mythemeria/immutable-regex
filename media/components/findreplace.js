@@ -1,48 +1,65 @@
+import { log, logErr } from '../util/logging.js'
+
 export class FindReplace {
   constructor (
     postMessage,
-    /** @type {string} */find='',
+    /** @type {string} */ uuid,
+    /** @type {string} */ find='',
     /** @type {string} */ replace='',
     /** @type {boolean} */ active=true
   ) {
-    this.uuid = crypto.randomUUID()
+    this.uuid = uuid
+    this.find = find
+    this.replace = replace
+    this.active = active
+    
     this.addSeparator(postMessage)
 
     this.element = document.createElement('div')
     this.element.innerHTML = `
-  <div class="fr-container">
-
-<div class="fr-find fr-input">
-  <input type="text" placeholder="Find" value="${find}"></input>
-  <div class="fr-controls">
-    <div class="codicon codicon-case-sensitive" tabindex="0" role="checkbox"></div>
-    <div class="codicon codicon-whole-word" tabindex="1" role="checkbox"></div>
-    <div class="codicon codicon-regex" tabindex="2" role="checkbox"></div>
+<div class="fr-container">
+  <div class="fr-find fr-input">
+    <input type="text" placeholder="Find" value="${find}"></input>
+    <div class="fr-controls">
+      <input class="codicon codicon-case-sensitive" type="checkbox"></input>
+      <input class="codicon codicon-whole-word" type="checkbox"></input>
+      <input class="codicon codicon-regex" type="checkbox"></input>
+    </div>
   </div>
-</div>
-
-<div class="fr-find fr-actions">
-  <div class="fr-result-count"><span>Result&nbsp;count</span></div>
-  <div class="codicon codicon-arrow-up" tabindex="0" role="checkbox"></div>
-  <div class="codicon codicon-arrow-down" tabindex="1" role="checkbox"></div>
-  <div class="codicon codicon-list-selection" tabindex="2" role="checkbox"></div>
-  <div class="codicon codicon-close" tabindex="3" role="checkbox"></div>
-</div>
-
-<div class="fr-replace fr-input">
-  <input type="text" placeholder="Replace" value="${replace}"></input>
-  <div class="fr-controls">
-    <div class="codicon codicon-preserve-case" tabindex="0" role="checkbox"></div>
+  
+  <div class="fr-find fr-actions">
+    <div class="fr-result-count"><span>Result&nbsp;count</span></div>
+    <input class="codicon codicon-close" type="checkbox"></input>
   </div>
-</div>
-
-<div class="fr-replace fr-actions">
-  <div class="codicon codicon-replace" tabindex="0" role="checkbox"></div>
-  <div class="codicon codicon-replace-all" tabindex="1" role="checkbox"></div>
-</div>
+  
+  <div class="fr-replace fr-input">
+    <input type="text" placeholder="Replace" value="${replace}"></input>
+    <div class="fr-controls">
+      <input class="codicon codicon-preserve-case" type="checkbox"></input>
+    </div>
+  </div>
+  
+  <div class="fr-replace fr-actions">
+    <input class="codicon codicon-replace" type="checkbox"></input>
+    <input class="codicon codicon-replace-all" type="checkbox"></input>
+  </div>
 </div>
 `
   this.element.classList = "fr-toggle"
+  this.element.querySelectorAll('.codicon').forEach(e => {
+    e.addEventListener('click', () => {
+      log("codicon clicked!", e, this.uuid)
+      postMessage({type: 'codiconClick', uuid: this.uuid, button: e.classList[1]})
+    })
+  })
+
+  this.findInput = this.element.querySelector('.fr-find > input')
+  this.findInput = this.element.querySelector('.fr-replace > input')
+
+
+
+
+
     /*this.element.className = `re ${active ? 'active' : 'inactive'}`
     this.element.id = `re-${this.uuid}`
 

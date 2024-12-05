@@ -1,5 +1,4 @@
 import * as vscode from 'vscode'
-import { RegexContainer, RegexDisplayContainer } from './types'
 import { getNonce } from './util'
 import { FindReplaceData } from './frdata'
 
@@ -8,24 +7,20 @@ export class RegexEditor implements vscode.CustomTextEditorProvider {
 
   public async resolveCustomTextEditor(document: vscode.TextDocument, panel: vscode.WebviewPanel, _token: vscode.CancellationToken): Promise<void> {
     let regexData: FindReplaceData = new FindReplaceData(document)
-    console.log(3)
     
     panel.webview.options = { enableScripts: true }
     panel.webview.html = this.getWebviewHTML(panel.webview)
 
-    function updateWebviewText(text: string) {
-      console.log(7)
-      console.log(text)
-      panel.webview.postMessage({type: 'updateText', text: text})
-    }
-
-    function updateWebviewRegex(data: Array<RegexDisplayContainer>) {
-      panel.webview.postMessage({type: 'updateRegex', data: data})
+    function updateWebview() {
+      const msg = {...regexData.getDisplay(), type: 'updateWebview'}
+      console.log(msg)
+      panel.webview.postMessage(msg)
     }
 
     const changeDocumentSubscription = vscode.workspace.onDidChangeTextDocument(e => {
-      console.log(e.document.uri.toString(), document.uri.toString())
-      if (e.document.uri.toString() == document.uri.toString()) updateWebviewText(regexData.getText())
+      if (e.document.uri.toString() != document.uri.toString()) return
+      console.log('doc text changed')
+      updateWebview()
     })
 
     panel.onDidDispose(() => changeDocumentSubscription.dispose())
@@ -35,24 +30,26 @@ export class RegexEditor implements vscode.CustomTextEditorProvider {
       switch (e.type) {
         case 'newRegex':
           regexData.addRegex(e.re, e.idx)
-          updateWebviewRegex(regexData.getData())
+          updateWebview()
           break
         case 'removeRegex':
           regexData.removeRegex(e.idx)
-          updateWebviewRegex(regexData.getData())
+          updateWebview()
           break
         case 'applyRegex':
           break
         case 'updateModel':
-          console.log(e, e.data)
+          //console.log(e, e.data)
+          break
+        case 'codiconClick':
+          regexData.onClick(e.uuid ? e.uuid : undefined, e.button ? e.button : undefined)
+          updateWebview()
+          //{type: 'codiconClick', uuid: this.uuid, button: e.classList[1]}
           break
       }
-      updateWebviewText(regexData.getText())
-      updateWebviewRegex(regexData.getData())
     })
 
-    updateWebviewText(regexData.getText())
-    updateWebviewRegex(regexData.getData())
+    updateWebview()
   }
 
   getWebviewHTML(webview: vscode.Webview): string {
@@ -87,8 +84,12 @@ export class RegexEditor implements vscode.CustomTextEditorProvider {
 				<title>Immutable Regex</title>
 			</head>
 			<body>
-				<main class="text-container"></main>
-        <aside class="re-container"></aside>
+				<main class="text-column">
+          <div class="text-content"><span></span></div>
+        </main>
+        <aside class="fr-column">
+          <div class="fr-content"></div>
+        </aside>
         <script type="module" nonce="${findReplaceNonce}" src="${findReplaceScriptUri}"></script>
 				<script type="module" nonce="${scriptNonce}" src="${scriptUri}"></script>
 			</body>

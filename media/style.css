@@ -1,9 +1,9 @@
-.fr-add-after {
-  height: 0.5rem;
+.text-content > span {
+  text-wrap: wrap;
 }
 
-.fr-add-after:hover {
-  background: var(--vscode-input-background);
+.fr-add-after {
+  height: 0.5rem;
 }
 
 body {
@@ -13,9 +13,15 @@ body {
   gap: 8px;
 }
 
-.re-container {
+.fr-column {
   min-width: 400px;
+}
+
+.fr-content {
   font-size: 13px;
+  position: fixed;
+  top: 0;
+  right: 0;
 }
 
 .fr-container {
@@ -83,16 +89,53 @@ body {
   align-items: center;
 }
 
-.fr-controls > .codicon {
-  color: var(--vscode-editorWidget-foreground);
-  padding: 2px;
+input[type="checkbox"] {
+  outline: none;
+  appearance: none;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  margin: 0px 0px 0px 2px;
+  overflow: hidden;
+  padding: 1px;
+  user-select: none;
+  -webkit-user-select: none;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
 }
 
-.fr-actions > button {
-  padding: 0;
-  margin: 0;
-  width: min-content;
-  height: min-content;
+input[type="checkbox"]:not(:checked) {
+  outline: none;
+}
+
+.fr-controls > input[type="checkbox"] {
+  color: var(--vscode-editorWidget-foreground);
+  float: left;
+}
+
+.fr-controls > input[type="checkbox"]:hover {
+  background-color: var(--vscode-inputOption-hoverBackground);
+}
+
+.fr-controls > input[type="checkbox"]:checked {
+  color: var(--vscode-inputOption-activeForeground);
+  border-color: var(--vscode-inputOption-activeBorder);
+  background-color: var(--vscode-inputOption-activeBackground);
+}
+
+.fr-actions > input[type="checkbox"] {
+  color: var(--vscode-editorWidget-foreground);
+}
+
+.fr-actions > input[type="checkbox"]:hover {
+  background-color: var(--vscode-toolbar-hoverBackground);
+}
+
+.fr-actions > input[type="checkbox"]:checked {
+  color: var(--vscode-activityBar-foreground);  
+  border-color: var(--vscode-toolbar-activeBorder);
+  background-color: var(--vscode-toolbar-activeBackground);
 }
 
 .fr-result-count > span {
