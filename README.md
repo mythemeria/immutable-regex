@@ -1,71 +1,28 @@
-# immutableRegex README
+# Immutable Regex Find & Replace (VS Code Extension)
 
-This is the README for your extension "immutableRegex". After writing up a brief description, we recommend including the following sections.
+An experimental VS Code extension that models find-and-replace as an immutable, reorderable sequence of operations instead of an immediately destructive edit.
 
-## Features
+The goal is to make bulk text transformations safer by allowing you to inspect, reorder, or remove changes before they are applied.
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+![Screenshot of current state](https://github.com/mythemeria/immutable-regex/blob/main/screenshot.png?raw=true)
 
-For example if there is an image subfolder under your extension project workspace:
+I am writing this tool to support static malware analysis and deobsfucation of code written in interpreted languages.
 
-\!\[feature X\]\(images/feature-x.png\)
+Deobfuscation often involves repeatedly replacing expressions (e.g. function calls, encodings, indirections) with their known results, usually with regex. Mistakes are common, and having to undo a large number of operations has the potential to lead to more mistakes and wastes a lot of time.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+The immutable model tries to solve this by applying transformations to a copy of the unsaved file contents that is used solely to display the current result of transformations. The current unsaved state of the file is not modified. This allows operations to be reordered or removed entirely without the fragility of relying on undo/redo.
 
-## Requirements
+## Core Idea
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Each find/replace is stored as an immutable transformation
+- Transformations are applied deterministically in sequence
+- Transformations can be:
+  - reordered
+  - removed
+- The final result can be previewed before being committed
 
-## Extension Settings
+This treats editing as a transformation pipeline rather than a series of destructive commands.
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+## Status
 
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+This project is **incomplete** and I am not currently working on it.
