@@ -3,10 +3,11 @@ import { log, logErr } from '../util/logging.js'
 export class FindReplace {
   constructor (
     postMessage,
-    /** @type {string} */ uuid,
-    /** @type {string} */ find='',
-    /** @type {string} */ replace='',
-    /** @type {boolean} */ active=true
+    /** @type {RegexContainer} */ data
+///** @type {string} */ uuid,
+  //  /** @type {string} */ find='',
+    ///** @type {string} */ replace='',
+    ///** @type {boolean} */ active=true
   ) {
     this.uuid = uuid
     this.find = find
@@ -19,7 +20,7 @@ export class FindReplace {
     this.element.innerHTML = `
 <div class="fr-container">
   <div class="fr-find fr-input">
-    <input type="text" placeholder="Find" value="${find}"></input>
+    <input type="text" placeholder="Find" value=""></input>
     <div class="fr-controls">
       <input class="codicon codicon-case-sensitive" type="checkbox"></input>
       <input class="codicon codicon-whole-word" type="checkbox"></input>
@@ -33,7 +34,7 @@ export class FindReplace {
   </div>
   
   <div class="fr-replace fr-input">
-    <input type="text" placeholder="Replace" value="${replace}"></input>
+    <input type="text" placeholder="Replace" value=""></input>
     <div class="fr-controls">
       <input class="codicon codicon-preserve-case" type="checkbox"></input>
     </div>
@@ -54,31 +55,7 @@ export class FindReplace {
   })
 
   this.findInput = this.element.querySelector('.fr-find > input')
-  this.findInput = this.element.querySelector('.fr-replace > input')
-
-
-
-
-
-    /*this.element.className = `re ${active ? 'active' : 'inactive'}`
-    this.element.id = `re-${this.uuid}`
-
-    for (const className of ['find', 'replace']) {
-      const inputDiv = document.createElement('div')
-      inputDiv.className = className
-      inputDiv.id = `${className}-${this.uuid}`
-
-      const inputElem = document.createElement('input')
-      inputElem.className = `${className}-${this.uuid}-input`
-      inputElem.type = 'text'
-      inputElem.value = className === 'find' ? find : replace
-      inputElem.placeholder = className === 'find' ? 'Find' : 'Replace'
-
-      //inputElem.addEventListener('input', inputCallback)
-
-      inputDiv.appendChild(inputElem)
-      this.element.appendChild(inputDiv)
-    }*/
+  this.replaceInput = this.element.querySelector('.fr-replace > input')
   } 
 
   addSeparator(postMessage) {
@@ -86,8 +63,7 @@ export class FindReplace {
     this.addAfter.className = 'fr-add-after'
     this.addAfter.id = `fr-add-after-${this.uuid}`
 
-    //const blankRe = {type}
-    //this.addAfter.addEventListener('click', postMessage({type: 'newRegex', re:}))
+    this.addAfter.addEventListener('click', postMessage({type: 'newRegex', uuid: this.uuid}))
   }
 
   render(parent) {
@@ -97,11 +73,11 @@ export class FindReplace {
 }
 
 export class AddBefore {
-  constructor (clickCallback) {
+  constructor (postMessage) {
     this.element = document.createElement('button')
     this.element.innerText = 'add regex'
     this.element.className = 're-new'
-    this.element.addEventListener('click', clickCallback)
+    this.element.addEventListener('click', postMessage({type: 'newRegex'}))
   }
 
   render(parent) {
